@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doulos Partners — Brand Guide</title>
-<meta name="claude:search" content="A brand guide for Doulos Partners showing its logo versions, color palette, typography, capsule pattern, tagline, photography and the brand applied to stationery, apparel and social. Viewers switch logo colorways, copy color values and download logo and pattern files. Deep navy, warm brown and sand with a serif logotype; also called a brand book or brand style guide.">
-<meta name="description" content="The Doulos Partners brand: logos, color, type, pattern, imagery and the brand in use.">
+<meta name="claude:search" content="A brand guide for Doulos Partners showing its mission, logo versions and misuse rules, color palette and approved pairings, Harlow Duo Serif and Artico Expanded type, capsule pattern, tagline, photography, social posts and the brand applied to stationery and apparel. Viewers switch logo colorways, copy color values and download logo and pattern files. Deep navy, warm brown and sand; also called a brand book or brand style guide.">
 <meta name="theme-color" content="#172130">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Lexend+Exa:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
   /* Any image that is not in the repo yet becomes a quiet placeholder. */
@@ -24,8 +23,9 @@
 <body>
 
 <header class="nav" id="nav">
-  <a href="#top" class="nav__mark" aria-label="Doulos Partners, back to top" data-logo="monogram"></a>
+  <a href="#top" class="nav__mark" aria-label="Doulos Partners, back to top" data-logo="icon"></a>
   <nav class="nav__links" aria-label="Sections">
+    <a href="#mission">Mission</a>
     <a href="#logo">Logo</a>
     <a href="#color">Color</a>
     <a href="#type">Type</a>
@@ -43,8 +43,14 @@
     <div class="cover__logo" data-logo="primary" role="img" aria-label="Doulos Partners"></div>
     <div class="cover__meta">
       <span>Brand Guide</span>
-      <span>v1.0 · December 2026</span>
+      <span>v1.1 · December 2026</span>
     </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="mission" id="mission">
+    <h2 class="label">The mission</h2>
+    <p class="mission__text">At Doulos, we believe in investing Kingdom capital in Gospel access. Through faithful stewardship and strategic partnerships, we advance the Great Commission and create lasting, eternal impact around the world.</p>
   </section>
 
   <!-- 01 Logo -->
@@ -59,9 +65,11 @@
       <ul class="todo">
         <li>Clear space <em>To come</em></li>
         <li>Minimum size <em>To come</em></li>
-        <li>Misuse <em>To come</em></li>
       </ul>
     </div>
+
+    <h3 class="label sub" id="misuse">Misuse</h3>
+    <div class="misuse" id="misuse-grid"></div>
   </section>
 
   <!-- 02 Color -->
@@ -72,6 +80,10 @@
     </div>
     <div class="swatches" id="swatches"></div>
     <p class="note">HEX and RGB for screens, CMYK for process print, Pantone for spot color.</p>
+
+    <h3 class="label sub" id="pairings">Pairings</h3>
+    <p class="note note--top">Approved text colors on each background. Click a pair to copy it as CSS.</p>
+    <div class="pairings" id="pairings-grid"></div>
   </section>
 
   <!-- 03 Type -->
@@ -82,44 +94,49 @@
 
     <div class="type">
       <div class="type__row">
-        <div class="type__specimen type__specimen--logo" data-logo="wordmark" role="img" aria-label="Doulos Partners wordmark"></div>
+        <div class="type__specimen type__specimen--serif">
+          <div class="spec spec--name" data-spec="harlow-name" role="img" aria-label="Harlow Duo Serif"></div>
+          <div class="spec spec--glyphs" data-spec="harlow-glyphs" role="img" aria-label="Harlow Duo Serif glyphs: A to Z, a to z, 0 to 9 and punctuation"></div>
+        </div>
         <div class="type__info">
-          <h3 class="label">Logotype</h3>
-          <p>Custom serif lettering, supplied as artwork. Use the logo files; never retype the name in a substitute serif.</p>
-          <p class="todo-inline">Source typeface <em>To confirm</em></p>
+          <h3 class="label"><span>Primary typeface</span></h3>
+          <p class="type__name type__name--serif">Harlow Duo Serif</p>
+          <p>Harlow Duo Serif is a refined, modern serif that blends timeless elegance with distinctive character. We use it for headlines, titles, and key brand statements. At larger sizes, it communicates sophistication and confidence while bringing a sense of warmth and approachability to our brand.</p>
+          <dl class="meta">
+            <dt>Use</dt><dd>Headlines, titles, key brand statements</dd>
+            <dt>Weight</dt><dd>Regular</dd>
+            <dt>Styles</dt><dd>All caps, Sentence case</dd>
+            <dt>Foundry</dt><dd><span class="todo-inline">To confirm</span></dd>
+          </dl>
+          <div class="actions">
+            <span class="link is-off">Download files <em>To come</em></span>
+          </div>
         </div>
       </div>
 
       <div class="type__row">
         <div class="type__specimen type__specimen--sans">
-          <div class="aa">Aa</div>
-          <div class="glyphs">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>0123456789</div>
+          <div class="spec spec--name" data-spec="artico-name" role="img" aria-label="Artico Expanded"></div>
+          <div class="spec spec--glyphs" data-spec="artico-glyphs" role="img" aria-label="Artico Expanded glyphs: A to Z, a to z, 0 to 9 and punctuation"></div>
         </div>
         <div class="type__info">
-          <h3 class="label">Artico Expanded</h3>
-          <p>Headlines, taglines and supporting lines. Set in Medium, all caps, with generous tracking.</p>
+          <h3 class="label"><span>Secondary typeface</span></h3>
+          <p class="type__name type__name--sans">Artico Expanded</p>
+          <p>Artico Expanded is a clean, contemporary sans serif with wide letterforms and a strong geometric structure. We use it for subheadings, supporting text, and secondary brand messaging. Its modern simplicity brings clarity and balance to our brand, complementing the refined character of Harlow Duo Serif.</p>
           <dl class="meta">
+            <dt>Use</dt><dd>Subheadings, supporting text, secondary messaging</dd>
+            <dt>Weights</dt><dd class="weights"><span style="font-weight:400">Regular</span> <span style="font-weight:500">Medium</span> <span style="font-weight:700">Bold</span></dd>
+            <dt>Styles</dt><dd>All caps, Sentence case</dd>
             <dt>Foundry</dt><dd>cretype · Hyun-Seung Lee</dd>
-            <dt>Weight</dt><dd>Medium</dd>
-            <dt>Case</dt><dd>Uppercase, tracked +10%</dd>
           </dl>
           <div class="actions">
             <a class="link" href="https://www.myfonts.com/collections/artico-font-cretype" target="_blank" rel="noopener">License ↗</a>
             <span class="link is-off">Download files <em>To come</em></span>
           </div>
-          <p class="note">Artico is a commercial font. On this page it is previewed in Lexend Exa until licensed web files are added.</p>
-        </div>
-      </div>
-
-      <div class="type__row type__row--stub">
-        <div class="type__specimen stub"><span>Body typeface to come</span></div>
-        <div class="type__info">
-          <h3 class="label">Body</h3>
-          <p>Long-form text for letters, reports and the web.</p>
-          <p class="todo-inline">Typeface <em>To come</em></p>
         </div>
       </div>
     </div>
+    <p class="note">Specimens are from the brand deck. Live text on this page is previewed in Bellefair and Lexend Exa until licensed web fonts are added.</p>
   </section>
 
   <!-- 04 Pattern -->
@@ -136,7 +153,7 @@
   <section class="voice" id="voice">
     <h2 class="label voice__label"><span>05</span>Voice</h2>
     <img class="voice__photo" src="assets/img/photo-baptism.jpg" alt="" loading="lazy" onerror="stub(this)">
-    <div class="voice__mark" data-logo="monogram" aria-hidden="true"></div>
+    <div class="voice__mark" data-logo="icon" aria-hidden="true"></div>
     <p class="voice__line" id="tagline">Investing Kingdom capital in Gospel access.</p>
     <button class="link link--light" id="copy-tagline">Copy tagline</button>
   </section>
@@ -148,7 +165,7 @@
     </div>
     <div class="photos">
       <a href="assets/img/photo-community.jpg" target="_blank" rel="noopener"><img class="photo" src="assets/img/photo-community.jpg" alt="Children smiling and waving at the camera" loading="lazy" onerror="stub(this)"></a>
-      <div class="photo photo--mark" data-logo="monogram" role="img" aria-label="Doulos monogram"></div>
+      <div class="photo photo--mark" data-logo="icon" role="img" aria-label="Doulos icon"></div>
       <a href="assets/img/photo-prayer.jpg" target="_blank" rel="noopener"><img class="photo" src="assets/img/photo-prayer.jpg" alt="A team praying together outside a home" loading="lazy" onerror="stub(this)"></a>
     </div>
   </section>
@@ -161,37 +178,44 @@
 
     <div class="irl">
       <figure class="irl__item irl__item--tall">
+        <img src="assets/img/irl-year-in-review.jpg" alt="Navy 2026 Year in Review booklet with the secondary logo and three photos" loading="lazy" onerror="stub(this)" data-stub="Year in Review photo to come">
+        <figcaption>2026 Year in Review</figcaption>
+      </figure>
+      <figure class="irl__item irl__item--tall">
+        <img src="assets/img/irl-business-cards.jpg" alt="Soft Ivory business card with name, title and square icon, over a navy card with the wordmark" loading="lazy" onerror="stub(this)" data-stub="Business card photo to come">
+        <figcaption>Business cards</figcaption>
+      </figure>
+      <figure class="irl__item irl__item--tall">
         <img src="assets/img/irl-stationery.jpg" alt="Navy folder and business card with gold foil Doulos Partners logo" loading="lazy" onerror="stub(this)" data-stub="Stationery photo to come">
         <figcaption>Folder &amp; card, gold foil on navy</figcaption>
       </figure>
       <figure class="irl__item irl__item--tall">
-        <img src="assets/img/irl-polo.jpg" alt="Dark polo shirt with the monogram embroidered in white" loading="lazy" onerror="stub(this)" data-stub="Apparel photo to come">
-        <figcaption>Polo, embroidered monogram</figcaption>
+        <img src="assets/img/irl-polo.jpg" alt="Dark polo shirt with the icon embroidered in white" loading="lazy" onerror="stub(this)" data-stub="Apparel photo to come">
+        <figcaption>Polo, embroidered icon</figcaption>
       </figure>
       <figure class="irl__item irl__item--wide">
-        <img src="assets/img/irl-emboss.jpg" alt="Wordmark in walnut on navy paper embossed with the capsule pattern" loading="lazy" onerror="stub(this)" data-stub="Emboss photo to come">
+        <img src="assets/img/irl-emboss.jpg" alt="Wordmark in warm brown on navy paper embossed with the capsule pattern" loading="lazy" onerror="stub(this)" data-stub="Emboss photo to come">
         <figcaption>Blind-embossed pattern stock</figcaption>
       </figure>
 
-      <!-- Built mockups -->
       <figure class="irl__item irl__item--wide">
-        <div class="scene scene--cards">
-          <div class="card card--front"><div data-logo="monogram"></div></div>
-          <div class="card card--back">
-            <div class="card__logo" data-logo="horizontal-partners"></div>
-            <div class="card__lines">
-              <span>First Last</span><span>Title</span>
-              <span class="gap">name@doulos.com</span><span>000 000 0000</span>
-            </div>
-          </div>
+        <div class="social" id="social">
+          <img src="assets/img/social-healing-church.jpg" alt="Story of Change post: From one woman's healing, a church was born" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-healing-power.jpg" alt="Story of Change post: The healing power of Jesus" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-turn-togo-green.jpg" alt="Turn Togo Green post with a woman cooking over an open pot" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-john-17.jpg" alt="Scripture post quoting John 17:21–22 on warm brown" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-amari.jpg" alt="Story of Change post: Amari's sight restored" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-prayer-focus.jpg" alt="December prayer focus post with children carrying metal bowls" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-year-end.jpg" alt="Giving Tuesday post: 2026 year-end campaign, Turn Togo Green" loading="lazy" onerror="stub(this)" data-stub="Post">
+          <img src="assets/img/social-prayer-meeting.jpg" alt="Event post: December prayer meeting, with a boy riding a horse by the water" loading="lazy" onerror="stub(this)" data-stub="Post">
         </div>
-        <figcaption>Business cards</figcaption>
+        <figcaption>Social media</figcaption>
       </figure>
 
       <figure class="irl__item irl__item--wide">
         <div class="scene scene--letter">
           <div class="letter">
-            <div class="letter__logo" data-logo="horizontal"></div>
+            <div class="letter__logo" data-logo="secondary"></div>
             <div class="letter__body"><i></i><i></i><i></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i></div>
             <div class="letter__foot"><span>doulos.com</span><span>Address to come</span></div>
           </div>
@@ -203,21 +227,6 @@
         <figcaption>Letterhead &amp; envelope</figcaption>
       </figure>
 
-      <figure class="irl__item irl__item--wide">
-        <div class="scene scene--social">
-          <div class="profile">
-            <div class="avatar" data-logo="monogram"></div>
-            <div><b>Doulos Partners</b><span>@handle to come</span></div>
-          </div>
-          <div class="posts">
-            <div class="post post--line"><span>Investing Kingdom capital in Gospel access.</span></div>
-            <div class="post post--mark" data-logo="monogram"></div>
-            <img class="post" src="assets/img/photo-community.jpg" alt="" loading="lazy" onerror="stub(this)" data-stub="Photo">
-          </div>
-        </div>
-        <figcaption>Social</figcaption>
-      </figure>
-
       <figure class="irl__item"><div class="stub"><span>Signage to come</span></div><figcaption>Signage</figcaption></figure>
       <figure class="irl__item"><div class="stub"><span>Website to come</span></div><figcaption>Website</figcaption></figure>
       <figure class="irl__item"><div class="stub"><span>Presentation to come</span></div><figcaption>Presentation</figcaption></figure>
@@ -227,14 +236,15 @@
 </main>
 
 <footer class="foot">
-  <div data-logo="horizontal-partners" class="foot__logo" role="img" aria-label="Doulos Partners"></div>
-  <span>Brand Guide v1.0 · December 2026</span>
+  <div data-logo="horizontal" class="foot__logo" role="img" aria-label="Doulos Partners"></div>
+  <span>Brand Guide v1.1 · December 2026</span>
   <span>Brand contact <em>To come</em></span>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/brand.js"></script>
+<script src="assets/type.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
