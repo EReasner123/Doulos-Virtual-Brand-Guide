@@ -54,13 +54,20 @@
     if (l) el.innerHTML = inlineSVG(l);
   });
 
+  /* ---------- Type specimens (vector outlines from the brand deck) ---------- */
+  var SPEC = window.TYPE_SPECIMENS || {};
+  $$('[data-spec]').forEach(function (el) {
+    var s = SPEC[el.getAttribute('data-spec')];
+    if (s) el.innerHTML = s;
+  });
+
   /* ---------- Cover ---------- */
   var cover = $('[data-pattern="cover"]');
   cover.style.backgroundImage = asBg(patternSVG(color('Slate Blue'), null, 0.32));
   cover.style.backgroundSize = '170px 330px';
 
   /* ---------- Logo cards ---------- */
-  var SIZE = { primary: '52%', horizontal: '68%', 'horizontal-partners': '76%', wordmark: '56%', monogram: '26%', 'monogram-boxed': '26%' };
+  var SIZE = { primary: '52%', secondary: '68%', horizontal: '76%', wordmark: '56%', icon: '26%', 'square-icon': '26%' };
   var logos = $('#logos');
   B.logos.forEach(function (l) {
     var card = document.createElement('div');
@@ -191,6 +198,50 @@
       '</div>';
     sw.appendChild(el);
   });
+
+  /* ---------- Pairings ---------- */
+  var pg = $('#pairings-grid');
+  (B.pairings || []).forEach(function (row) {
+    var bg = color(row.bg);
+    var el = document.createElement('div');
+    el.className = 'pairing';
+    el.innerHTML = '<span class="pairing__name">' + row.bg + '</span><div class="pairing__chips">' +
+      row.text.map(function (t) {
+        var fg = color(t);
+        return '<button class="pair" style="background:' + bg + ';color:' + fg + '" title="' + t + ' on ' + row.bg + '" aria-label="' + t + ' text on ' + row.bg + '"' +
+          ' data-copy="color: ' + fg + '; background: ' + bg + ';" data-swatch="' + fg + '">Aa</button>';
+      }).join('') + '</div>';
+    pg.appendChild(el);
+  });
+
+  /* ---------- Logo misuse (drawn from the primary logo) ---------- */
+  (function () {
+    var L = logoById.primary, P = L.paths;
+    var icon = P.slice(0, 2), word = P.slice(2, 8), partners = P.slice(8);
+    var g = function (paths, attrs) { return '<g ' + (attrs || '') + '>' + paths.map(function (p) { return '<path d="' + p[1] + '"/>'; }).join('') + '</g>'; };
+    var cx = L.w / 2, cy = L.h / 2;
+    var all = function (attrs) { return g(P, attrs); };
+    var RULES = [
+      ['Do not change the size or position of the icon and logotype',
+        g(icon, 'transform="translate(' + cx + ' 47) scale(1.75) translate(' + -cx + ' -47)"') +
+        g(word.concat(partners), 'transform="translate(' + cx + ' 330) scale(.7) translate(' + -cx + ' -300)"')],
+      ['Do not use drop shadows or any other effects',
+        '<defs><filter id="misuse-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="6" dy="10" stdDeviation="7" flood-color="#000" flood-opacity=".45"/></filter></defs>' + all('filter="url(#misuse-shadow)"')],
+      ['Do not use different colors', all('fill="#E4572E"')],
+      ['Do not recreate using any other typeface',
+        g(icon) + '<text x="' + cx + '" y="329" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="168">DOULOS</text>' +
+        '<text x="' + cx + '" y="423" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="46" letter-spacing="12">PARTNERS</text>'],
+      ['Do not use multiple brand colors',
+        g(icon, 'fill="' + color('Warm Brown') + '"') + g(word, 'fill="' + color('Deep Navy') + '"') + g(partners, 'fill="' + color('Warm Brown') + '"')],
+      ['Do not outline logotype', all('fill="none" stroke="currentColor" stroke-width="2.4"')],
+      ['Do not distort the logo', all('transform="translate(' + cx + ' ' + cy + ') scale(1.32 .78) translate(' + -cx + ' ' + -cy + ')"')],
+      ['Do not rotate any type of the logo', all('transform="rotate(-14 ' + cx + ' ' + cy + ')"')]
+    ];
+    $('#misuse-grid').innerHTML = RULES.map(function (r) {
+      return '<figure><div class="misuse__stage"><svg viewBox="0 0 ' + L.w + ' ' + L.h + '" fill="currentColor" role="img" aria-label="Incorrect: ' + r[0] + '">' + r[1] + '</svg></div>' +
+        '<figcaption><b aria-hidden="true">✕</b><span>' + r[0] + '</span></figcaption></figure>';
+    }).join('');
+  })();
 
   $('#copy-css').addEventListener('click', function () {
     var css = ':root {\n' + B.colors.map(function (c) { return '  --doulos-' + slug(c.name) + ': ' + c.hex + ';'; }).join('\n') + '\n}';
